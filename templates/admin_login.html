@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Admin Login — AnonyFeed{% endblock %}
+{% block content %}
+
+<section class="auth-section">
+  <div class="auth-card">
+    <h1>Admin Login</h1>
+    <p class="muted">Authorized staff only. Note: nothing in this dashboard ever reveals a student's identity — that's by design, not a missing feature.</p>
+
+    <form method="POST" novalidate>
+      <label for="username">Username</label>
+      <!-- EDIT ME: set ADMIN_USERNAME in your .env file -->
+      <input type="text" id="username" name="username" placeholder="Admin username" required autofocus>
+
+      <label for="password">Password</label>
+      <!-- EDIT ME: set ADMIN_PASSWORD in your .env file -->
+      <input type="password" id="password" name="password" placeholder="Enter admin password" required>
+      <button type="submit" class="btn btn-primary btn-block">Log In</button>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

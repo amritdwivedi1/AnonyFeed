@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — AnonyFeed{% endblock %}
+{% block content %}
+
+<div class="dash-header">
+  <div>
+    <span class="eyebrow">INSTITUTIONAL ACCESS</span>
+    <h1 style="margin-bottom:6px;">Admin Dashboard</h1>
+  </div>
+  <p class="muted" style="margin:0;">
+    Signed in as <strong style="color:var(--cyan);">{{ session.get('admin_username', 'admin') }}</strong>
+    &nbsp;&middot;&nbsp; <a href="{{ url_for('admin_logout') }}">Log out</a>
+  </p>
+</div>
+
+<div class="dash-stats">
+  <span class="stat-pill">Total: <strong>{{ total_count }}</strong></span>
+  <span class="stat-pill">Open: <strong>{{ open_count }}</strong></span>
+  <span class="stat-pill">Resolved: <strong>{{ total_count - open_count }}</strong></span>
+</div>
+
+<div class="dash-controls">
+  <input type="text" id="dashSearch" placeholder="Search feedback text...">
+  <select id="dashCategory">
+    <option value="all">All categories</option>
+    {% for key, icon in categories %}
+      <option value="{{ key }}">{{ icon }} {{ key }}</option>
+    {% endfor %}
+  </select>
+</div>
+
+<table class="dash-table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Category</th>
+      <th>Issue</th>
+      <th>Severity</th>
+      <th>Votes</th>
+      <th>Status</th>
+      <th>Date</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for f in items %}
+      <tr data-content="{{ (f.title ~ ' ' ~ f.content)|e }}" data-category="{{ f.category }}">
+        <td>{{ f.id }}</td>
+        <td><span class="badge">{{ f.category }}</span></td>
+        <td class="content-cell">
+          {% if f.title %}<strong>{{ f.title }}</strong><br>{% endif %}
+          {% if f.location %}<span class="muted" style="font-size:0.78rem;">📍 {{ f.location }}</span><br>{% endif %}
+          {{ f.content }}
+        </td>
+        <td><span class="severity-pill {{ f.severity }}">{{ f.severity }}</span></td>
+        <td>👍 {{ f.yes_votes }} &nbsp; 👎 {{ f.no_votes }}</td>
+        <td>
+          <span class="badge {{ 'badge-resolved' if f.status == 'resolved' else 'badge-open' }}">
+            {{ 'Resolved' if f.status == 'resolved' else 'Open' }}
+          </span>
+        </td>
+        <td>{{ f.created_at.strftime('%d %b %Y') }}</td>
+        <td>
+          <form method="POST" action="{{ url_for('admin_resolve', feedback_id=f.id) }}">
+            <button type="submit" class="btn btn-small {{ 'btn-outline' if f.status == 'resolved' else 'btn-primary' }}">
+              {{ 'Reopen' if f.status == 'resolved' else 'Mark Resolved' }}
+            </button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="8" style="text-align:center; color: var(--muted);">No feedback submitted yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Verify Your Email — AnonyFeed{% endblock %}
+{% block content %}
+
+<section class="auth-section">
+  <div class="auth-card">
+    <h1>Verify your university email</h1>
+    <p class="muted">Only official SGT University email addresses can access AnonyFeed. Your email is used once, to confirm you're a student — then it's discarded and never stored.</p>
+
+    <form method="POST" novalidate>
+      <label for="email">University email</label>
+      <!-- EDIT ME: update the placeholder domain below to match your actual student email format -->
+      <input type="email" id="email" name="email" placeholder="yourname@sgtuniversity.ac.in" required autofocus>
+      <button type="submit" class="btn btn-primary btn-block">Send Verification Code</button>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

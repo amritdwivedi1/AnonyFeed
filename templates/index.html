@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}AnonyFeed — Speak Freely, Stay Anonymous{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">FOR SGT UNIVERSITY STUDENTS</span>
+    <h1>Honest feedback,<br><span class="accent">zero</span> exposure.</h1>
+    <p>Verify with your university email, get an anonymous token, and tell administration what's really going on — without ever revealing who you are.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('verify') }}" class="btn btn-primary">Give Feedback →</a>
+      <a href="{{ url_for('feed') }}" class="btn btn-outline">View Public Feed</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-card-row"><span>🎓</span> Verified via SGT email — never stored</div>
+      <div class="hero-card-row"><span>🪪</span> Anonymous token issued instantly</div>
+      <div class="hero-card-row"><span>💬</span> Feedback sent completely identity-free</div>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <h2>How it works</h2>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h3>Verify</h3>
+      <p>Enter your official SGT email and confirm a one-time code sent to it.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h3>Get a Token</h3>
+      <p>Your email is discarded immediately — an unlinkable token replaces it.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h3>Submit</h3>
+      <p>Write your feedback, tag a category, and send it anonymously.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <h3>Vote &amp; Resolve</h3>
+      <p>Peers confirm genuine issues; admin resolves — without ever knowing who sent it.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

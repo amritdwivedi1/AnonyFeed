@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Enter Verification Code — AnonyFeed{% endblock %}
+{% block content %}
+
+<section class="auth-section">
+  <div class="auth-card">
+    <h1>Enter your code</h1>
+    <p class="muted">We've sent a 6-digit code to your university email. It expires in 5 minutes.
+      <br><em>(Presenting a live demo? If you haven't set up SMTP yet, check your terminal — the code is printed there.)</em>
+    </p>
+
+    <form method="POST" novalidate>
+      <label for="otp">6-digit code</label>
+      <input type="text" id="otp" name="otp" class="otp-input" maxlength="6" inputmode="numeric" placeholder="••••••" required autofocus>
+      <button type="submit" class="btn btn-primary btn-block">Verify</button>
+    </form>
+
+    <p class="muted" style="margin-top:18px; text-align:center;">
+      <a href="{{ url_for('verify') }}">← Use a different email</a>
+    </p>
+  </div>
+</section>
+
+{% endblock %}

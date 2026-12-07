@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Public Feed — AnonyFeed{% endblock %}
+{% block content %}
+
+<div class="feed-header">
+  <div>
+    <span class="eyebrow">COMMUNITY VERIFIED FEED</span>
+    <h1 style="margin:0;">Public Feed</h1>
+  </div>
+  <form method="GET">
+    <select name="category" class="filter-select" onchange="this.form.submit()">
+      <option value="all" {% if active_category == 'all' %}selected{% endif %}>All categories</option>
+      {% for key, icon in categories %}
+        <option value="{{ key }}" {% if active_category == key %}selected{% endif %}>{{ icon }} {{ key }}</option>
+      {% endfor %}
+    </select>
+  </form>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card accent-card">
+    <div class="stat-label">Active Telemetry</div>
+    <div class="stat-value">{{ total_count }}</div>
+    <div class="stat-sub">Issues logged so far</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Consensus Network</div>
+    <div class="stat-value">{{ total_votes }}</div>
+    <div class="stat-sub">Peer confirmations cast</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Administrative Accountability</div>
+    <div class="stat-value">{{ resolved_count }}</div>
+    <div class="stat-sub">Verified formal resolutions</div>
+  </div>
+</div>
+
+{% if not is_verified %}
+  <div class="flash flash-error" style="margin-bottom:20px;">
+    You can browse the feed, but you'll need to <a href="{{ url_for('verify') }}"><strong>verify your email</strong></a> to vote.
+  </div>
+{% endif %}
+
+<div class="feed-list">
+  {% if items %}
+    {% for f in items %}
+      <div class="feed-card">
+        <div class="feed-card-top">
+          <div>
+            <span class="badge">{{ f.category }}</span>
+            <span class="badge {{ 'badge-resolved' if f.status == 'resolved' else 'badge-open' }}">
+              {{ 'Resolved' if f.status == 'resolved' else 'Open' }}
+            </span>
+          </div>
+          <span class="feed-date">{{ f.created_at.strftime('%d %b %Y') }}</span>
+        </div>
+
+        {% if f.title %}<h3 style="font-size:1.05rem; margin: 4px 0 6px;">{{ f.title }}</h3>{% endif %}
+
+        <div class="feed-meta">
+          {% if f.location %}<span>📍 {{ f.location }}</span>{% endif %}
+          <span class="severity-pill {{ f.severity }}">{{ f.severity }} severity</span>
+        </div>
+
+        <p class="feed-content">{{ f.content }}</p>
+
+        <div class="vote-row">
+          <button class="vote-btn {{ 'active-yes' if my_votes.get(f.id) == 'yes' }}" data-id="{{ f.id }}" data-vote="yes">
+            👍 Genuine issue (<span class="yes-count">{{ f.yes_votes }}</span>)
+          </button>
+          <button class="vote-btn {{ 'active-no' if my_votes.get(f.id) == 'no' }}" data-id="{{ f.id }}" data-vote="no">
+            👎 Not really (<span class="no-count">{{ f.no_votes }}</span>)
+          </button>
+          <span class="vote-hint">#{{ f.id }}</span>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">
+      <p>No feedback yet in this category. Be the first to <a href="{{ url_for('verify') }}">speak up</a>.</p>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}

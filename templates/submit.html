@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Submit Feedback — AnonyFeed{% endblock %}
+{% block content %}
+
+<section class="modal-section">
+  <div class="modal-card">
+
+    <div class="modal-header">
+      <div>
+        <h1>🔒 Submit Anonymous Feedback</h1>
+        <p class="modal-sub">Signing as: <span class="accent mono">{{ token_badge or 'ANON-????' }}</span> (Untraceable Session)</p>
+      </div>
+      <a href="{{ url_for('feed') }}" class="modal-close" aria-label="Cancel">✕</a>
+    </div>
+
+    <form method="POST" novalidate id="feedbackForm">
+
+      <label class="section-label">Target Department / Domain</label>
+      <div class="category-grid">
+        {% for key, icon in categories %}
+          <label class="category-tile {{ 'active' if form.get('category') == key }}">
+            <input type="radio" name="category" value="{{ key }}" {{ 'checked' if form.get('category') == key }} required>
+            <span class="tile-icon">{{ icon }}</span>
+            <span>{{ key }}</span>
+          </label>
+        {% endfor %}
+      </div>
+
+      <label class="section-label" for="title">Issue Summary</label>
+      <!-- EDIT ME: tweak placeholder examples to match your own campus -->
+      <input type="text" id="title" name="title" placeholder="e.g. Inconsistent water supply in Block B 3rd floor labs" value="{{ form.get('title', '') }}" required>
+
+      <label class="section-label" for="location">Specific Location / Block / Room</label>
+      <input type="text" id="location" name="location" placeholder="e.g. Dental Block, Room 204 or Bus Route #12" value="{{ form.get('location', '') }}">
+
+      <label class="section-label">Assessed Severity Level</label>
+      <div class="severity-grid">
+        {% for key, label in severities %}
+          <label class="severity-tile severity-{{ key }} {{ 'active' if (form.get('severity', 'medium')) == key }}">
+            <input type="radio" name="severity" value="{{ key }}" {{ 'checked' if (form.get('severity', 'medium')) == key }}>
+            <span>{{ label }}</span>
+          </label>
+        {% endfor %}
+      </div>
+
+      <div class="section-label-row">
+        <label class="section-label" for="content">Grievance Narrative</label>
+        <span class="scrub-note">🛡️ Metadata scrubbed automatically</span>
+      </div>
+      <textarea id="content" name="content" placeholder="Detail the event or condition with factual dates, times, and context. Do not mention names of fellow students to maintain total anonymity.">{{ form.get('content', '') }}</textarea>
+      <div class="char-count" id="charCount">0 characters</div>
+
+      <label class="consent-row">
+        <input type="checkbox" name="consent" required {{ 'checked' if form.get('consent') }}>
+        <span>I understand this submission will be sealed cryptographically under token
+          <strong class="accent mono">{{ token_badge or 'ANON-????' }}</strong>
+          and broadcast to fellow students for consensus validation.</span>
+      </label>
+
+      <div class="modal-actions">
+        <a href="{{ url_for('feed') }}" class="btn btn-outline">Cancel</a>
+        <button type="submit" class="btn btn-primary">➤ Publish Anonymously</button>
+      </div>
+    </form>
+
+  </div>
+</section>
+
+{% endblock %}
