@@ -45,7 +45,7 @@ Open **http://127.0.0.1:5000** in your browser.
 | What you want to change                         | File to edit                          |
 |--------------------------------------------------|----------------------------------------|
 | Allowed university email domain(s)                | `.env` → `ALLOWED_EMAIL_DOMAINS` (currently `gmail.com` for testing — switch to your real SGT domain before presenting) |
-| Admin username / password                         | `.env` → `ADMIN_USERNAME` / `ADMIN_PASSWORD` (defaults: `USERNAME` / `PASSWORD`) |
+| Admin username / password                         | `.env` → `ADMIN_USERNAME` / `ADMIN_PASSWORD` (`USERNAME` / `PASSWORD`) |
 | Secret used to hash tokens (keep private!)        | `.env` → `HMAC_PEPPER`                |
 | SMTP / real email sending                         | `.env` → `MAIL_*` values              |
 | Feedback categories + icons                       | `models.py` → `CATEGORY_CHOICES`      |
